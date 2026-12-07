@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Check the actual archives in Linux, independent of any receiving application.
-FROM python:3.13.7-bookworm@sha256:c900d35aba5fe4c1dc1cd358408baae2902ff2a2926a1d15cc5002c6061ddb2e AS python
+FROM python:3.15.1-bookworm@sha256:2734c1683bd937b316f31b18972026302f155f0ffd932b329811d2e3a8450775 AS python
 FROM rust:1.92.0-bookworm@sha256:e90e846de4124376164ddfbaab4b0774c7bdeef5e738866295e5a90a34a307a2 AS check
 COPY --from=python /usr/local/ /usr/local/
 WORKDIR /src
