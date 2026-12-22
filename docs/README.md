@@ -224,7 +224,7 @@
 5. [演示文稿详细设计](design/presentations.md)：v0.4 主设计，统一目标、架构、阶段与证据待办。
 6. [能力、验证与实施门槛](design/presentations/verification-and-roadmap.md)：能力目录、T/A/B 场景、E0 风险验证与评审响应。
 7. [迁移资料索引](references/musterwork/README.md)：六份来源设计快照、可核对摘要及历史基线。
-8. [许可证与分发状态](governance/licensing.md)：开源之前需要完成的事项。
+8. [许可证与分发状态](governance/licensing.md)：当前许可、历史授权和二进制分发要求。
 
 ## Agent 产品接入
 

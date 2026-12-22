@@ -123,6 +123,8 @@ def build(output, mcp, worker, source=ROOT):
         if not (output / 'skills' / SKILL / 'SKILL.md').is_file():
             raise ValueError('canonical skill missing')
         copy_file(source / 'integrations/package-README.md', output / 'README.md')
+        for name in ('LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md'):
+            copy_file(source / name, output / name)
         # Preserve recorded component licenses/notices; do not represent this
         # development inventory as completed transitive distribution clearance.
         for path in sorted((source / 'components').rglob('*')):

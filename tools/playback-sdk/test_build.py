@@ -5,12 +5,26 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 spec=importlib.util.spec_from_file_location('playback_sdk_build',Path(__file__).with_name('build.py'))
 build=importlib.util.module_from_spec(spec);spec.loader.exec_module(build)
 
 
 class PackageTests(unittest.TestCase):
+    def test_bundle_includes_project_license_and_notices(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(build.subprocess, 'run'):
+            root = Path(tmp) / 'modules'
+            root.mkdir()
+            for name in ('mo_wasm.js', 'mo_wasm.d.ts', 'mo_wasm_bg.wasm', 'mo-skia.mjs',
+                         'mo-skia.wasm', 'mo-hb.mjs', 'mo-hb.wasm'):
+                (root / name).write_bytes(b'fixture')
+            output = Path(tmp) / 'sdk'
+            build.build(output, root, root, root)
+            self.assertEqual(json.loads((output / 'package.json').read_text())['license'], 'SEE LICENSE IN LICENSE')
+            for name in ('LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md'):
+                self.assertEqual((output / name).read_bytes(), (build.ROOT / name).read_bytes())
+
     def test_external_pin_and_complete_inventory(self):
         for fault in ['pin','bytes','missing','extra','link']:
             with self.subTest(fault=fault),tempfile.TemporaryDirectory() as tmp:

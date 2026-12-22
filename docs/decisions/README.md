@@ -1,12 +1,14 @@
 # 决策与评审状态
 
-更新日期：2026-10-04。
+更新日期：2026-12-22。
 
 ## 已确认
 
+- **当前许可**（2026-12-22）按权利人要求，保留公开源码，仅将 Anthropic, PBC 及其直接或间接控制的公司排除在新授权之外。此决定更新 ADR 0010 的许可选择，既有授权、第三方许可和原有发布边界不变。见[许可治理](../governance/licensing.md)。核查时应确认项目包的许可声明与根目录 LICENSE 一致，分发包附有许可文本和署名。
+
 - **GitHub 协作治理**：用户已授权补齐提交、审查、合并、CI 和安全机制；当前工作区使用功能分支，经 PR 合并 main，取代默认直接在 main 工作的旧约定。见 [ADR 0011](0011-github-collaboration.md)。
 
-- **公开开源与使用入口**：2026-10-04 用户要求公开现有 `wanquanY/MusterOffice` GitHub 仓库，并明确选择 Apache-2.0。默认 README 改为英文，提供中文切换，以使用方式为主；加入 Musterwork 公网体验地址及两套原创模板的 PPTX 和直接预览。见 [ADR 0010](0010-open-source-publication.md)。
+- **首次公开与使用入口**：2026-10-04 用户要求公开现有 `wanquanY/MusterOffice` GitHub 仓库，并明确选择 Apache-2.0。默认 README 改为英文，提供中文切换，以使用方式为主；加入 Musterwork 公网体验地址及两套原创模板的 PPTX 和直接预览。见 [ADR 0010](0010-open-source-publication.md)。
 - **原生交互编辑专项**：2026-10-02 用户要求按 Musterwork 原生 PPT 编辑及独立放映方案，基于 main 在隔离 worktree 中实现至可合并；仅隔离 Musterwork；用户明确 Office 没有并行工作，Office 继续在主工作区 main 开发，已清理初建的多余 worktree。内核只提供计算，产品持有 UI、保存和窗口。见 [ADR 0009](0009-product-editor-computation.md)；开发授权不等于验收或部署。
 
 - **当前实施范围**：Musterwork 已接入并正常产出 PPT；继续按既有方案完善普通用户常用基础需求，准备下一次用户测试验收，不过度开发和设计。完整高级能力保留为长期路线，按反馈逐步完善，不再作为本次基础验收的前置条件。见 [ADR 0008](0008-everyday-presentation-acceptance.md)，该最新指示优先于下述历史完整一期门槛。
@@ -16,7 +18,7 @@
 - 2026-09-30 用户明确要求后续实现与验收直接在 **两个仓库的主工作区** 推进，取代上一项隔离工作区安排。MusterOffice 保持 `main`；Musterwork 保持用户选定的当前产品分支，不切换为落后的字面 `main`。保留已有改动和两仓各自的职责边界。
 - 面向 Agent，强调高性能、轻量化、多端跨平台。
 - 第一期为完整演示文稿内核，包含动画/转场、音视频、SmartArt、公式的创建、编辑和播放/呈现，并完成 Musterwork PPT 能力替换；产品可扩展其他办公场景。
-- 采用 Apache-2.0 公开开源，不采购 Apryse；核心质量和可编辑性要求保留。
+- 源码公开，保留核心质量和可编辑性要求，不采购 Apryse。
 - Rust 主体、原生/WASM 目标、TS 薄接入，允许经过验证的 C/C++ 底层组件，不设纯 Rust 限制。
 - 为 Musterwork 和其他 AI 产品提供标准化、便捷且独立的 Agent 接入方式；本轮已定义 MCP/Skill/Plugin/SDK 合同。
 - 专注办公计算与薄接入；账号权限、持久存储、业务任务及产品页面由接入方实现。普通 SDK 调用不要求自建持久宿主；简化接入不得削减 PPT 功能、质量或可编辑性，见 [ADR 0007](0007-kernel-only-integration-boundary.md)。职责已确认，公共合同拆分和旧实现依赖收敛仍待完成。

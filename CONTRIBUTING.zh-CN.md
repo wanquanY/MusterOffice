@@ -42,7 +42,7 @@ Office/WPS、完整渲染一致性、产品链路和发行性能各自独立验�
 
 ## 权利与行为规范
 
-原创内容采用 [Apache-2.0](LICENSE)，贡献按同一许可证提交。
+原创贡献按[项目许可证](LICENSE)提交。该许可仅排除 Anthropic, PBC 及其直接或间接控制的公司。
 迁入代码、字体、模板、素材前核查来源和再分发权利，保留第三方声明。
 当前不另设 CLA 或强制 DCO 签署，详见[许可治理](docs/governance/licensing.md)。
 协作请遵守[行为规范](CODE_OF_CONDUCT.md)。

@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import tomllib
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -68,14 +69,30 @@ def check_templates():
                         raise ValueError('Template slide count mismatch')
 
 
+def check_license():
+    identifier = 'LicenseRef-Source-Available-No-Anthropic-1.0'
+    terms = (ROOT / 'LICENSE').read_text()
+    if f'SPDX-License-Identifier: {identifier}' not in terms or 'Anthropic, PBC' not in terms:
+        raise ValueError('Restore the project license and the Anthropic group exclusion in LICENSE')
+    if json.loads((ROOT / 'package.json').read_text()).get('license') != 'SEE LICENSE IN LICENSE':
+        raise ValueError('Set package.json license to SEE LICENSE IN LICENSE')
+    workspace = tomllib.loads((ROOT / 'Cargo.toml').read_text())['workspace']
+    if workspace['package'].get('license') != identifier:
+        raise ValueError(f'Set workspace.package.license to {identifier}')
+    for directory in ('crates', 'tools'):
+        for manifest in (ROOT / directory).rglob('Cargo.toml'):
+            package = tomllib.loads(manifest.read_text()).get('package')
+            if package and package.get('license') not in (identifier, {'workspace': True}):
+                raise ValueError(f'{manifest}: inherit the workspace license or use {identifier}')
+
+
 def main():
     for name in DOCS:
         check_links(ROOT / name)
     for path in (ROOT / '.github/workflows').glob('*.yml'):
         check_workflow(path)
     check_templates()
-    if 'Apache License' not in (ROOT / 'LICENSE').read_text():
-        raise ValueError('Project license is missing')
+    check_license()
     print('Contributor links, template artifacts, license and workflow policy passed')
 
 

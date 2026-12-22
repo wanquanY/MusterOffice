@@ -45,9 +45,15 @@ class CargoDistributionTests(unittest.TestCase):
             (sdk / "components/owned/data.bin").write_bytes(b"owned")
             (sdk / "Cargo.toml").write_bytes(toml_bytes({"workspace": {"package": {"version": "0.1.0", "edition": "2024", "rust-version": "1.92"}, "dependencies": {}, "lints": {}}}))
             (crate / "Cargo.toml").write_bytes(toml_bytes({"package": {"name": "mo-embedded-sdk", "version": {"workspace": True}, "edition": {"workspace": True}, "rust-version": {"workspace": True}}}))
+            notices = {"LICENSE": b"project terms", "NOTICE": b"attribution", "THIRD_PARTY_NOTICES.md": b"upstream"}
+            for name, data in notices.items():
+                (sdk / name).write_bytes(data)
             manifest = dict(libraries=["mo-embedded-sdk"], files=[{"path": str(p.relative_to(sdk))} for p in sdk.rglob("*") if p.is_file()])
             registry = "sparse+https://example.invalid/index/"
             build_registry(sdk, manifest, root / "registry", "0.1.0-dev.fixture", registry)
+            with tarfile.open(next((root / "registry").glob("*.crate"))) as archive:
+                for name, data in notices.items():
+                    self.assertEqual(archive.extractfile(f"mo-embedded-sdk-0.1.0-dev.fixture/{name}").read(), data)
             import shutil
             shutil.rmtree(sdk)
             consumer = root / "consumer"

@@ -55,9 +55,10 @@ schemas and TypeScript types through the normal generators.
 
 ## Rights and conduct
 
-Original project work is licensed under [Apache-2.0](LICENSE). Contributions are
-submitted under that license; retain third-party notices and verify redistribution
-rights for code, fonts, templates and assets. There is no separate CLA or mandatory
+Submit original contributions under the [project license](LICENSE), which
+excludes Anthropic, PBC and the companies it directly or indirectly controls.
+Retain third-party notices and verify redistribution rights for code, fonts,
+templates and assets. There is no separate CLA or mandatory
 DCO sign-off at present. See [licensing](docs/governance/licensing.md) and the
 [Code of Conduct](CODE_OF_CONDUCT.md).
 
