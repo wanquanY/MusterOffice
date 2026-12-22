@@ -19,6 +19,8 @@ class BuildTests(unittest.TestCase):
         (self.skill / 'SKILL.md').write_text('---\nname: musteroffice-presentations\ndescription: Fixture\n---\n')
         (self.source / 'integrations/plugin.json').write_bytes((build.ROOT / 'integrations/plugin.json').read_bytes())
         (self.source / 'integrations/package-README.md').write_text('Fixture')
+        for name in ('LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md'):
+            (self.source / name).write_text(f'Fixture {name}')
         self.mcp = self.binary('mcp', 0x100000c)
         self.worker = self.binary('worker', 0x100000c)
 
@@ -44,6 +46,8 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(build.archive(a, aa), build.archive(b, bb))
         with zipfile.ZipFile(aa) as z:
             self.assertIn('plugin.json', z.namelist())
+            for name in ('LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md'):
+                self.assertEqual(z.read(name), (self.source / name).read_bytes())
             self.assertEqual(z.getinfo('bin/mo-mcp').external_attr >> 16 & 0o777, 0o755)
         self.assertFalse(build.verify(a)['releaseCleared'])
 

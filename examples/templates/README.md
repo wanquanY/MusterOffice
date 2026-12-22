@@ -4,7 +4,8 @@
 
 These are the two original 14-slide templates from Musterwork's
 `native-platform-v3` collection, included with the maintainer's permission under
-the project's [Apache-2.0 license](../../LICENSE).
+the [project license](../../LICENSE), which excludes only Anthropic, PBC and
+the companies it directly or indirectly controls.
 
 | Template | Download | Preview | Contents |
 | --- | --- | --- | --- |
@@ -49,8 +50,9 @@ operation and document content.
 
 ## 中文使用提示
 
-两套模板分别为「蓝图 · 商务汇报」和「视野 · 内容报告」，各 14 页，采用项目的
-Apache-2.0 许可证。下载 PPTX 后可在演示文稿编辑器中修改，也可上传到
+两套模板分别为「蓝图 · 商务汇报」和「视野 · 内容报告」，各 14 页，适用
+[项目许可证](../../LICENSE)，仅排除 Anthropic, PBC 及其直接或间接控制的公司。
+下载 PPTX 后可在演示文稿编辑器中修改，也可上传到
 [Musterwork](https://app.musterwork.com) 让 Agent 使用。
 
 请替换虚构业务数据和案例；外部编辑器需安装 Noto Sans SC 字体或指定替代字体。

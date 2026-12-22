@@ -90,9 +90,10 @@ or commit authority. A separately pinned native worker performs graphics and
 font computation. The product supplies authorized immutable assets, bounded
 storage, cancellation, invocation fencing and atomic publication.
 
-This local bundle is not a published release. Original project sources use
-Apache-2.0; see the repository LICENSE. Registry package license declarations
-and included Unicode/ECMA notices retain their original terms. Complete binary
+This local bundle is not a published release. The LICENSE file covers original
+project sources and excludes only Anthropic, PBC and the companies it directly
+or indirectly controls. Registry package licenses and the included Unicode/ECMA
+notices retain their original terms. Complete binary
 distribution notices and platform acceptance remain required. The worker, fonts,
 media, browser bindings and product UI are separate.
 

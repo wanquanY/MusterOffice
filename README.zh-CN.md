@@ -276,5 +276,9 @@ SDK、worker 和 WASM 应来自同一套验证构建。字体字节由调用方�
 
 ## 许可证
 
-项目原创源码和随附原创模板采用 [Apache License 2.0](LICENSE)。
+[源码可用许可证](LICENSE)仅排除 **Anthropic, PBC 及其直接或间接控制的公司**。
+其他个人和组织仍可按第 1 至 9 条使用、修改、分发及商用。使用 Claude 或接入
+Anthropic API 不会触发这项限制。此前按 Apache-2.0 授予的权利继续有效。
+
+本许可适用于项目原创源码和随附的原创模板。
 第三方材料保留各自的许可和署名，详见[第三方声明](THIRD_PARTY_NOTICES.md)。

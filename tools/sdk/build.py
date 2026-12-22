@@ -135,6 +135,8 @@ def build(destination):
         for path in sorted((ROOT / 'tools/sdk' / directory).rglob('*')):
             if path.is_file():
                 copy(path, Path('examples') / name / path.relative_to(ROOT / 'tools/sdk' / directory))
+    for name in ('LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md'):
+        copy(ROOT / name)
     copy(ROOT / 'tools/sdk/README.md', Path('README.md'))
     copy(ROOT / 'tools/sdk/verify.py', Path('verify.py'))
     inputs |= {ROOT / 'Cargo.toml', ROOT / 'Cargo.lock', Path(__file__).resolve()}

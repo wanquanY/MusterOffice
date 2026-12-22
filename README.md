@@ -310,6 +310,11 @@ See the [contribution guide](CONTRIBUTING.md) for branches, pull requests, revie
 
 ## Licensing
 
-Original project source and the included original templates are licensed under
-[Apache License 2.0](LICENSE). Third-party materials retain their own licenses and
-attributions; see [third-party notices](THIRD_PARTY_NOTICES.md).
+The [source-available license](LICENSE) excludes only **Anthropic, PBC and
+the companies it directly or indirectly controls**. Everyone else may use,
+modify and redistribute the work, including commercially, under Sections 1–9.
+Using Claude or integrating the Anthropic API does not trigger the exclusion.
+Earlier grants under Apache-2.0 remain in effect.
+
+These terms cover original project source and the included original templates.
+[Third-party materials](THIRD_PARTY_NOTICES.md) retain their own licenses and attributions.

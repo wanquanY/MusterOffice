@@ -66,6 +66,8 @@ def build(output, wasm, raster, text):
     subprocess.run(['pnpm','exec','tsc','--project','packages/editor-client/tsconfig.json',
                     '--outDir',str(output/'lib')],cwd=ROOT,check=True)
     for name in ['index.mjs','index.d.mts']:copy(ROOT/'packages/playback-client/bundle'/name,output/name)
+    for name in ('LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md'):
+        copy(ROOT/name,output/name)
     copy(ROOT/'packages/playback-client/README.md',output/'README.md')
     copy(ROOT/'tools/playback-sdk/example.mjs',output/'examples/node-worker.mjs')
     for name in ['dispatch.mjs','browser-worker.mjs','browser-runtime.mjs']:
@@ -74,7 +76,7 @@ def build(output, wasm, raster, text):
                             (raster,['mo-skia.mjs','mo-skia.wasm']),(text,['mo-hb.mjs','mo-hb.wasm'])]:
         for name in names:copy(directory/name,output/'runtime'/name)
     write(output/'package.json',dict(name='@musteroffice/playback-wasm',version='0.1.0',private=True,type='module',
-          exports={'.':{'types':'./index.d.mts','import':'./index.mjs'}}))
+          license='SEE LICENSE IN LICENSE',exports={'.':{'types':'./index.d.mts','import':'./index.mjs'}}))
     notice_roots=['skia','harfbuzz','image-codec','unicode-bidi','rust-numeric','drawingml-presets']
     for name in notice_roots:
         for p in sorted((ROOT/'components'/name).rglob('*')):

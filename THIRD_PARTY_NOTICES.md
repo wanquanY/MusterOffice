@@ -1,6 +1,6 @@
 # Third-party materials
 
-The root [Apache-2.0 license](LICENSE) applies to original MusterOffice work,
+The [project license](LICENSE) applies to original MusterOffice work,
 including the original presentation examples contributed by the maintainer.
 It does not replace the licenses of third-party code, data or dependencies.
 
